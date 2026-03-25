@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Menu | App View</title>
+<style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--primary);
+            padding-bottom: 80px; /* Space for the footer */
+        }
+
+        /* --- Header & Search --- */
+        header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #searchBar {
+            width: 90%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        /* --- Menu Sections --- */
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin: 25px 0 10px;
+            border-left: 5px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .menu-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .menu-item:active { transform: scale(0.98); }
+
+        .details h4 { margin: 0 0 5px; font-size: 1.1rem; }
+        .details p { margin: 0; font-size: 0.9rem; color: #666; }
+
+        .price-action { text-align: right; }
+        .cost { display: block; font-weight: bold; color: var(--accent); margin-bottom: 8px; }
+
+        button.add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* --- Bottom Fixed Bar --- */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🍽️BROTHER RESTAURENT</h2>
+    <input type="text" id="searchBar" placeholder="Search for dishes..." onkeyup="filterMenu()">
+</header>
+
+<div class="container" id="menuContainer">
+    <h3 class="category-title">Starters</h3>
+    <div class="menu-item" data-name="chicken tika">
+        <div class="details">
+            <h4>Chicken Tikka</h4>
+            <p>Soft, juicy, boneless version of tandoori.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹120.00</span>
+            <button class="add-btn" onclick="addToTotal(120.00)">Add</button>
+        </div>
+    </div>
+
+    <h3 class="category-title">Main Courses</h3>
+    <div class="menu-item" data-name="chicken curry">
+        <div class="details">
+            <h4>Chicken Curry</h4>
+            <p>Chicken, onion gravy, ginger-garlic paste, garam masala, chili.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹180.50</span>
+            <button class="add-btn" onclick="addToTotal(180.50)">Add</button>
+        </div>
+    </div>
+
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Roti / Tandoori Roti</h4>
+            <p>Wheat flour, water, salt.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹200.00</span>
+            <button class="add-btn" onclick="addToTotal(200.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Veg Thali</h4>
+            <p>Dal + sabzi + rice + roti + pickle.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹140.00</span>
+            <button class="add-btn" onclick="addToTotal(140.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Kolkata Biryani</h4>
+            <p>Basmati rice, mutton/chicken, potato, egg, saffron, kewra water.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹140.00</span>
+            <button class="add-btn" onclick="addToTotal(140.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Chicken Rezala</h4>
+            <p>Chicken, yogurt, cashew paste, white gravy spices.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹300.00</span>
+            <button class="add-btn" onclick="addToTotal(300.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Mughlai Paratha</h4>
+            <p>Refined flour, egg stuffing, minced meat.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹40.00</span>
+            <button class="add-btn" onclick="addToTotal(40.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Paneer Butter Masala</h4>
+            <p>Paneer, tomato gravy, butter, cream, spices.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹120.00</span>
+            <button class="add-btn" onclick="addToTotal(120.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Tandoori Chicken</h4>
+            <p>Chicken, yogurt marinade, red chili, tandoor smoke.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹260.00</span>
+            <button class="add-btn" onclick="addToTotal(260.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Mutton Korma</h4>
+            <p>Mutton, yogurt, fried onion, spices.</p>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹360.00</span>
+            <button class="add-btn" onclick="addToTotal(360.00)">Add</button>
+        </div>
+    </div>
+    <div class="menu-item" data-name="salmon">
+        <div class="details">
+            <h4>Dal Fry</h4>
+            <p>Toor dal, onion, tomato, garlic, cumin, turmeric, ghee</h4>
+        </div>
+        <div class="price-action">
+            <span class="cost">₹80.00</span>
+            <button class="add-btn" onclick="addToTotal(80.00)">Add</button>
+        </div>
+    </div>
+    
+</div>
+
+<div class="cart-bar">
+    <span>Estimate Total:</span>
+    <span id="totalDisplay">₹0.00</span>
+</div>
+
+<script>
+    // 1. Simple Cart Logic
+    let currentTotal = 0;
+    function addToTotal(price) {
+        currentTotal += price;
+        document.getElementById('totalDisplay').innerText = "₹" + currentTotal.toFixed(2);
+        
+        // Add a small visual feedback
+        const bar = document.querySelector('.cart-bar');
+        bar.style.backgroundColor = '#27ae60';
+        setTimeout(() => bar.style.backgroundColor = '#2c3e50', 300);
+    }
+
+    // 2. Search/Filter Logic
+    function filterMenu() {
+        let input = document.getElementById('searchBar').value.toLowerCase();
+        let items = document.getElementsByClassName('menu-item');
+
+        for (let i = 0; i < items.length; i++) {
+            let name = items[i].getAttribute('data-name');
+            if (name.includes(input)) {
+                items[i].style.display = "flex";
+            } else {
+                items[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
